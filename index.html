@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>ZenTasks — Todo List</title>
+	<meta name="description" content="A beautiful, fast, and delightful Todo list app." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..900&display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="./styles.css" />
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%233b82f6'/%3E%3Cpath d='M18 33l8 8 20-20' stroke='%23fff' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+	<div class="app">
+		<header class="app__header">
+			<div class="branding">
+				<div class="logo" aria-hidden="true">✔</div>
+				<h1 class="title">ZenTasks</h1>
+			</div>
+			<div class="header__actions">
+				<button id="theme-toggle" class="icon-btn" title="Toggle theme" aria-label="Toggle theme">
+					<i data-feather="sun"></i>
+				</button>
+			</div>
+		</header>
+
+		<section class="composer" aria-label="Add a new task">
+			<div class="composer__row">
+				<input id="new-text" class="input input--text" type="text" placeholder="Add a task…" autocomplete="off" />
+				<input id="new-due" class="input input--date" type="date" />
+				<select id="new-priority" class="input input--select" aria-label="Priority">
+					<option value="normal" selected>Priority: Normal</option>
+					<option value="high">Priority: High</option>
+					<option value="low">Priority: Low</option>
+				</select>
+				<input id="new-tags" class="input input--text" type="text" placeholder="tags (comma separated)" />
+				<button id="add-btn" class="btn btn--primary">
+					<i data-feather="plus"></i>
+					<span>Add</span>
+				</button>
+			</div>
+			<p class="composer__hint">Tip: Press Enter to add. Use "," to add tags. Use the handle to drag to reorder.</p>
+		</section>
+
+		<section class="toolbar" aria-label="Filters and search">
+			<div class="tabs" role="tablist">
+				<button class="tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+			</div>
+			<div class="tools">
+				<div class="search">
+					<i data-feather="search" class="icon"></i>
+					<input id="search" class="input input--text" type="search" placeholder="Search tasks or #tags" />
+				</div>
+				<select id="sort" class="input input--select" aria-label="Sort">
+					<option value="created_desc">Newest</option>
+					<option value="created_asc">Oldest</option>
+					<option value="due_asc">Due soon</option>
+					<option value="due_desc">Due latest</option>
+					<option value="priority_desc">Priority high→low</option>
+					<option value="priority_asc">Priority low→high</option>
+				</select>
+			</div>
+		</section>
+
+		<main class="board" aria-live="polite">
+			<ul id="list" class="todo-list"></ul>
+			<div id="empty" class="empty-state" hidden>
+				<i data-feather="inbox"></i>
+				<p>No tasks yet. Add your first task above.</p>
+			</div>
+		</main>
+
+		<footer class="app__footer">
+			<div class="stats">
+				<span id="count-all">0</span> total • <span id="count-active">0</span> active • <span id="count-done">0</span> completed
+			</div>
+			<div class="footer__actions">
+				<button id="clear-completed" class="btn btn--ghost">
+					<i data-feather="check-square"></i>
+					<span>Clear completed</span>
+				</button>
+				<button id="export-json" class="btn btn--ghost">
+					<i data-feather="download"></i>
+					<span>Export</span>
+				</button>
+				<button id="import-json" class="btn btn--ghost">
+					<i data-feather="upload"></i>
+					<span>Import</span>
+				</button>
+				<input id="import-file" type="file" accept="application/json" hidden />
+			</div>
+		</footer>
+	</div>
+
+	<script src="https://unpkg.com/feather-icons"></script>
+	<script defer src="./app.js"></script>
+</body>
+</html> 
